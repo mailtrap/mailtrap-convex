@@ -72,11 +72,11 @@
     "@edge-runtime/vm": "5.0.0",
     "@types/node": "24.0.0",
     "chokidar-cli": "3.0.0",
-    "convex": "1.29.0",
-    "convex-helpers": "0.1.106",
+    "convex": "1.51.2",
+    "convex-helpers": "0.1.140",
     "convex-test": "0.0.38",
     "typescript": "~5.9.0",
-    "vitest": "3.2.4"
+    "vitest": "4.1.11"
   },
   "types": "./dist/client/index.d.ts",
   "module": "./dist/client/index.js",
