@@ -1,0 +1,20 @@
+src/component/shared.ts
+  s_a01fe76e8c5923::t_4b235dcc19b28b 141-144,146-150,152-156
+  s_a01fe76e8c5923::t_a64d4e52a94c68 3-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dfc4e32d80d0e2eb1b9935bfa771f0ca3397784a",
+  "prompts": {},
+  "sessions": {
+    "s_a01fe76e8c5923": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c35b57d-3966-489d-8abe-fa03f21d5294",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Igor Dobryn <igor.dobryn@railsware.com>"
+    }
+  }
+}
