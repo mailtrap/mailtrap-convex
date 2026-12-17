@@ -1,9 +1,8 @@
 import { type Infer, v } from "convex/values";
 import {
-  type GenericActionCtx,
-  type GenericDataModel,
-  type GenericMutationCtx,
-  type GenericQueryCtx,
+  type FunctionArgs,
+  type FunctionReference,
+  type FunctionReturnType,
 } from "convex/server";
 
 export const vOutboundStatus = v.union(
@@ -139,16 +138,22 @@ export const vInboundReplyPayload = v.object({
 export type InboundReplyPayload = Infer<typeof vInboundReplyPayload>;
 
 export type RunQueryCtx = {
-  runQuery: GenericQueryCtx<GenericDataModel>["runQuery"];
+  runQuery: <Query extends FunctionReference<"query", "internal">>(
+    query: Query,
+    args: FunctionArgs<Query>,
+  ) => Promise<FunctionReturnType<Query>>;
 };
-export type RunMutationCtx = {
-  runMutation: GenericMutationCtx<GenericDataModel>["runMutation"];
-  runQuery: GenericMutationCtx<GenericDataModel>["runQuery"];
+export type RunMutationCtx = RunQueryCtx & {
+  runMutation: <Mutation extends FunctionReference<"mutation", "internal">>(
+    mutation: Mutation,
+    args: FunctionArgs<Mutation>,
+  ) => Promise<FunctionReturnType<Mutation>>;
 };
-export type RunActionCtx = {
-  runAction: GenericActionCtx<GenericDataModel>["runAction"];
-  runMutation: GenericActionCtx<GenericDataModel>["runMutation"];
-  runQuery: GenericActionCtx<GenericDataModel>["runQuery"];
+export type RunActionCtx = RunMutationCtx & {
+  runAction: <Action extends FunctionReference<"action", "internal">>(
+    action: Action,
+    args: FunctionArgs<Action>,
+  ) => Promise<FunctionReturnType<Action>>;
 };
 
 /** Map Mailtrap sending webhook event → outbound status. */
