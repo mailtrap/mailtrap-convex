@@ -76,7 +76,7 @@
     "convex-helpers": "0.1.140",
     "convex-test": "0.0.38",
     "typescript": "~5.9.0",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   },
   "types": "./dist/client/index.d.ts",
   "module": "./dist/client/index.js",
